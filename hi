@@ -1,0 +1,48 @@
+import streamlit as st
+
+st.set_page_config(page_title="Bài Kiểm Tra Tiếng Anh", page_icon="📝")
+
+st.title("📝 BÀI KIỂM TRA TIẾNG ANH ONLINE")
+st.write("Hãy hoàn thành các câu hỏi dưới đây và nhấn nút **Nộp bài** ở cuối trang.")
+
+score = 0
+total = 40
+
+# --- EXERCISE 1 & 2 ---
+st.header("I. Multiple Choice")
+ex1_ans = []
+questions_mc = [
+    ("1. My daughter likes peacocks because they have really colourful ______.", ["coat", "feathers", "movement"], "feathers"),
+    ("2. You use ______ to see things far away.", ["binoculars", "torches", "computers"], "binoculars"),
+    ("3. There is an unusual ______ between a bear and an eagle.", ["friendship", "trick", "species"], "friendship"),
+    # ... (Bạn có thể copy thêm các câu hỏi khác vào đây theo cấu trúc này)
+    ("11. An elephant is ______ than a rabbit.", ["big", "bigger", "biggest"], "bigger"),
+]
+
+for i, (q, opts, correct) in enumerate(questions_mc):
+    ans = st.radio(q, opts, index=None, key=f"mc_{i}")
+    ex1_ans.append((ans, correct))
+
+# --- EXERCISE 3 ---
+st.header("II. Fill in the blanks (Vocabulary)")
+st.info("Từ gợi ý: eagle, together, cave, pets, butterfly, insects, lizards, unusual, cheetahs, relax")
+ex3_questions = [
+    ("21. A bear and an _______________ can have an unusual friendship.", "eagle"),
+    ("22. Dogs and cheetahs can be _______________ to help cheetahs relax.", "together"),
+]
+ex3_ans = []
+for i, (q, correct) in enumerate(ex3_questions):
+    ans = st.text_input(q, key=f"fill_{i}")
+    ex3_ans.append((ans.strip().lower(), correct))
+
+# --- NÚT NỘP BÀI ---
+if st.button("Nộp bài / Check Result"):
+    # Tính điểm
+    final_score = 0
+    for ans, correct in ex1_ans:
+        if ans == correct: final_score += 1
+    for ans, correct in ex3_ans:
+        if ans == correct: final_score += 1
+        
+    st.balloons()
+    st.success(f"Kết quả của bạn: {final_score} câu đúng!")
